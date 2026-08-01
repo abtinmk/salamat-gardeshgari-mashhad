@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "status": "rejected",
+    "created_at": "2026-07-30T06:04:37.079Z",
+    "track_code": "HT-26-3990",
+    "company_name": "ddasads",
+    "brand_name": "dd",
+    "national_id": "12345678",
+    "economic_code": null,
+    "established_date": "01/01/1401",
+    "company_type": "private",
+    "website": null,
+    "province": "gilan",
+    "address": "assassssa",
+    "postal_code": "122345",
+    "phone": "021334435",
+    "mobile": "092121332",
+    "email": "abtinmamashkhani@gmail.com",
+    "whatsapp": null,
+    "specialties": [
+      "ivf"
+    ],
+    "amenities": [],
+    "price_display": "hide",
+    "discount_code": null,
+    "terms_accepted": true,
+    "files": {
+      "logo": "uploads\\HT-26-3990\\logo.jpg",
+      "license": "uploads\\HT-26-3990\\license.png",
+      "insurance": "uploads\\HT-26-3990\\insurance.pdf",
+      "tariffs": "uploads\\HT-26-3990\\tariffs.pdf",
+      "doctors_list": "uploads\\HT-26-3990\\doctors_list.pdf",
+      "gallery": "uploads\\HT-26-3990\\gallery.zip"
+    }
+  }
+]
