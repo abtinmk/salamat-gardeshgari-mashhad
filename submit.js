@@ -34,7 +34,7 @@ const REQUIRED_FILE_FIELDS = FILE_FIELDS
 
 const REQUIRED_TEXT_FIELDS = [
   'company_name', 'brand_name', 'national_id', 'established_date', 'company_type',
-  'province', 'address', 'postal_code', 'phone', 'mobile', 'email',
+  'address', 'postal_code', 'phone', 'mobile', 'email',
 ];
 
 function toArray(value) {
@@ -117,7 +117,7 @@ router.post('/submit', upload.fields(FILE_FIELDS), async (req, res) => {
     established_date: body.established_date,
     company_type: body.company_type,
     website: body.website || null,
-    province: body.province,
+    province: body.province || null,
     address: body.address,
     postal_code: body.postal_code,
     phone: body.phone,
@@ -144,7 +144,6 @@ router.post('/submit', upload.fields(FILE_FIELDS), async (req, res) => {
         `کد پیگیری: ${trackCode}`,
         `نام شرکت: ${body.company_name}`,
         `نام تجاری: ${body.brand_name}`,
-        `استان: ${body.province}`,
         `ایمیل: ${body.email}`,
         `موبایل: ${body.mobile}`,
         `تخصص‌ها: ${specialties.join(', ')}`,
