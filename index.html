@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت‌نام شرکت‌ها | انجمن گردشگری سلامت</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            padding: 40px 45px;
+        }
+
+        /* ===== HEADER ===== */
+        .form-header {
+            text-align: center;
+            border-bottom: 2px solid #e9edf2;
+            padding-bottom: 30px;
+            margin-bottom: 35px;
+        }
+
+        .form-header h1 {
+            font-size: 32px;
+            color: #0a3d62;
+            margin-bottom: 12px;
+        }
+
+        .form-header h1 i {
+            color: #2ecc71;
+            margin-left: 10px;
+        }
+
+        .form-header p {
+            font-size: 17px;
+            color: #5a6b7c;
+            max-width: 700px;
+            margin: 0 auto 18px;
+            line-height: 1.8;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .header-actions a {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download {
+            background: #e9edf2;
+            color: #1e293b;
+        }
+
+        .btn-download:hover {
+            background: #d0d6de;
+        }
+
+        .btn-price {
+            background: #0a3d62;
+            color: #fff;
+        }
+
+        .btn-price:hover {
+            background: #0d4b76;
+        }
+
+        /* ===== ALERT BOX ===== */
+        .alert-box {
+            background: #e8f5e9;
+            border-right: 6px solid #2ecc71;
+            padding: 18px 22px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 15px;
+        }
+
+        .alert-box span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-box i {
+            color: #2ecc71;
+            font-size: 18px;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 16px;
+            right: 30px;
+            left: 30px;
+            height: 3px;
+            background: #dce3ec;
+            z-index: 0;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #dce3ec;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .step-circle.active {
+            background: #0a3d62;
+            box-shadow: 0 4px 14px rgba(10, 61, 98, 0.35);
+        }
+
+        .step-circle.done {
+            background: #2ecc71;
+        }
+
+        .step-label {
+            font-size: 11px;
+            color: #8898aa;
+            margin-top: 6px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .step-label.active {
+            color: #0a3d62;
+        }
+
+        .progress-bar-line {
+            width: 100%;
+            height: 6px;
+            background: #dce3ec;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to left, #0a3d62, #2ecc71);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+
+        /* ===== FORM ===== */
+        .form-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #0a3d62;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #2ecc71;
+            font-size: 22px;
+        }
+
+        .section-desc {
+            color: #7a8b9f;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+            margin-right: 4px;
+        }
+
+        .form-group label .hint {
+            color: #8898aa;
+            font-weight: 400;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #fafcff;
+            color: #1e293b;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #0a3d62;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(10, 61, 98, 0.08);
+            background: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ===== CHECKBOX & RADIO ===== */
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 25px;
+            padding-top: 6px;
+        }
+
+        .checkbox-group label,
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 400;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"],
+        .radio-group input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #0a3d62;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* ===== FILE UPLOAD ===== */
+        .file-upload-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            width: auto;
+            padding: 10px;
+            border: 2px dashed #dce3ec;
+            border-radius: 12px;
+            background: #f8fafc;
+            cursor: pointer;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .file-upload-wrapper input[type="file"]:hover {
+            border-color: #0a3d62;
+        }
+
+        .file-info {
+            font-size: 13px;
+            color: #7a8b9f;
+        }
+
+        .file-list {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .file-tag {
+            background: #e9edf2;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .file-tag i {
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* ===== TERMS ===== */
+        .terms-box {
+            background: #f8fafc;
+            border: 2px solid #e9edf2;
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin: 25px 0 20px;
+        }
+
+        .terms-box p {
+            font-size: 14px;
+            line-height: 2;
+            color: #334155;
+        }
+
+        .terms-box .accept-term {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terms-box .accept-term input {
+            width: 20px;
+            height: 20px;
+            accent-color: #0a3d62;
+            cursor: pointer;
+        }
+
+        .terms-box .accept-term label {
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        /* ===== BUTTONS ===== */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #0a3d62;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0d4b76;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(10, 61, 98, 0.25);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: #e9edf2;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #dce3ec;
+        }
+
+        .btn-success {
+            background: #2ecc71;
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn i {
+            font-size: 18px;
+        }
+
+        /* ===== SUCCESS PAGE ===== */
+        .success-page {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .success-page.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .success-page .icon {
+            font-size: 80px;
+            color: #2ecc71;
+            margin-bottom: 20px;
+        }
+
+        .success-page h2 {
+            font-size: 32px;
+            color: #0a3d62;
+            margin-bottom: 12px;
+        }
+
+        .success-page .track-code {
+            background: #e9edf2;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 40px;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #0a3d62;
+            margin: 15px 0 25px;
+        }
+
+        .success-page p {
+            font-size: 16px;
+            color: #5a6b7c;
+            max-width: 550px;
+            margin: 0 auto 10px;
+            line-height: 1.9;
+        }
+
+        .success-page .contact-info {
+            margin-top: 25px;
+            font-size: 15px;
+            color: #0a3d62;
+        }
+
+        .success-page .contact-info i {
+            margin-left: 6px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .form-header h1 {
+                font-size: 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .progress-steps {
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .step-item {
+                flex-shrink: 0;
+            }
+
+            .step-label {
+                font-size: 9px;
+            }
+
+            .alert-box {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .file-upload-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 14px;
+            }
+
+            .form-header h1 {
+                font-size: 20px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="mainContainer">
+
+        <!-- ============================== -->
+        <!-- ===== HEADER ===== -->
+        <!-- ============================== -->
+        <div class="form-header">
+            <h1><i class="fas fa-hospital-user"></i> ثبت‌نام شرکت‌ها و مراکز درمانی</h1>
+            <p>
+                به جمع مراکز معتبر گردشگری سلامت ایران بپیوندید. با عضویت در انجمن،
+                مرکز درمانی خود را به هزاران بیمار بین‌المللی معرفی کنید.
+                فرم زیر را تکمیل کنید تا پس از بررسی مدارک، پروفایل اختصاصی شما در سایت فعال شود.
+            </p>
+            <div class="header-actions">
+                <a href="#" class="btn-download"><i class="fas fa-file-pdf"></i> دانلود راهنمای ثبت‌نام</a>
+                <a href="#" class="btn-price"><i class="fas fa-coin"></i> مشاهده تعرفه‌های عضویت</a>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- ===== ALERT BOX ===== -->
+        <!-- ============================== -->
+        <div class="alert-box">
+            <span><i class="fas fa-clock"></i> زمان تقریبی تکمیل: ۱۰ دقیقه</span>
+            <span><i class="fas fa-file-alt"></i> مدارک مورد نیاز: پروانه کسب، جواز تاسیس، لیست پزشکان، تعرفه‌ها،
+                بیمه</span>
+            <span><i class="fas fa-lock"></i> اطلاعات شما محفوظ است</span>
+        </div>
+
+        <!-- ============================== -->
+        <!-- ===== PROGRESS BAR ===== -->
+        <!-- ============================== -->
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="step-item" data-step="1">
+                    <div class="step-circle active">۱</div>
+                    <span class="step-label active">اطلاعات شرکت</span>
+                </div>
+                <div class="step-item" data-step="2">
+                    <div class="step-circle">۲</div>
+                    <span class="step-label">تماس و موقعیت</span>
+                </div>
+                <div class="step-item" data-step="3">
+                    <div class="step-circle">۳</div>
+                    <span class="step-label">تخصص‌ها</span>
+                </div>
+                <div class="step-item" data-step="4">
+                    <div class="step-circle">۴</div>
+                    <span class="step-label">مدارک و امکانات</span>
+                </div>
+                <div class="step-item" data-step="5">
+                    <div class="step-circle">۵</div>
+                    <span class="step-label">تعهدات</span>
+                </div>
+            </div>
+            <div class="progress-bar-line">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- ===== FORM ===== -->
+        <!-- ============================== -->
+        <form id="companyForm" novalidate>
+
+            <!-- ===== SECTION 1 ===== -->
+            <div class="form-section active" data-section="1">
+                <div class="section-title"><i class="fas fa-building"></i> اطلاعات هویتی شرکت</div>
+                <p class="section-desc">اطلاعات ثبت‌شده در روزنامه رسمی و مدارک حقوقی را وارد کنید.</p>
+
+                <div class="form-group">
+                    <label>نام کامل شرکت <span class="required">*</span></label>
+                    <input type="text" name="company_name" placeholder="مثال: کلینیک تخصصی سلامت نوین" required>
+                </div>
+
+                <div class="form-group">
+                    <label>نام تجاری (برند) <span class="required">*</span></label>
+                    <input type="text" name="brand_name" placeholder="نامی که روی سایت نمایش داده می‌شود" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>کد ثبت ملی <span class="required">*</span></label>
+                        <input type="text" name="national_id" placeholder="۱۲۳۴۵۶۷۸۹۰" required>
+                    </div>
+                    <div class="form-group">
+                        <label>کد اقتصادی <span class="hint">(اختیاری)</span></label>
+                        <input type="text" name="economic_code" placeholder="۱۲۳۴۵۶۷۸۹۰">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>تاریخ تأسیس <span class="required">*</span></label>
+                        <input type="text" name="established_date" placeholder="۱۴۰۰/۰۱/۰۱" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع شرکت <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="company_type" value="private" required> خصوصی</label>
+                            <label><input type="radio" name="company_type" value="cooperative"> تعاونی</label>
+                            <label><input type="radio" name="company_type" value="public"> دولتی</label>
+                            <label><input type="radio" name="company_type" value="charity"> خیریه</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>وبسایت رسمی <span class="hint">(اختیاری)</span></label>
+                    <input type="url" name="website" placeholder="https://www.example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>لوگوی شرکت <span class="required">*</span></label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" name="logo" accept="image/png,image/jpeg" required>
+                        <span class="file-info">حداقل ۵۰۰×۵۰۰ پیکسل، PNG</span>
+                    </div>
+                    <div class="file-list" id="logoList"></div>
+                </div>
+            </div>
+
+            <!-- ===== SECTION 2 ===== -->
+            <div class="form-section" data-section="2">
+                <div class="section-title"><i class="fas fa-map-marker-alt"></i> اطلاعات تماس و موقعیت</div>
+                <p class="section-desc">آدرس دقیق و راه‌های ارتباطی مرکز خود را وارد کنید.</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>استان <span class="required">*</span></label>
+                        <select name="province" required>
+                            <option value="">انتخاب کنید...</option>
+                            <option value="tehran">تهران</option>
+                            <option value="fars">فارس</option>
+                            <option value="khorasan">خراسان رضوی</option>
+                            <option value="isfahan">اصفهان</option>
+                            <option value="gilan">گیلان</option>
+                            <option value="mazandaran">مازندران</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>آدرس دقیق <span class="required">*</span></label>
+                    <textarea name="address" rows="2" placeholder="خیابان، پلاک، واحد..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>کدپستی <span class="required">*</span></label>
+                        <input type="text" name="postal_code" placeholder="۱۲۳۴۵۶۷۸۹۰" required>
+                    </div>
+                    <div class="form-group">
+                        <label>شماره تماس ثابت <span class="required">*</span></label>
+                        <input type="text" name="phone" placeholder="۰۲۱-۱۲۳۴۵۶۷۸" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>شماره همراه مدیرمسئول <span class="required">*</span></label>
+                        <input type="text" name="mobile" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ایمیل رسمی <span class="required">*</span></label>
+                        <input type="email" name="email" placeholder="info@clinic.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>شماره واتساپ/تلگرام <span class="hint">(اختیاری)</span></label>
+                    <input type="text" name="whatsapp" placeholder="۰۹۰۱۲۳۴۵۶۷">
+                </div>
+            </div>
+
+            <!-- ===== SECTION 3 ===== -->
+            <div class="form-section" data-section="3">
+                <div class="section-title"><i class="fas fa-stethoscope"></i> حوزه‌های تخصصی</div>
+                <p class="section-desc">حداقل یک گزینه را انتخاب کنید.</p>
+
+                <div class="form-group">
+                    <label>خدمات درمانی ارائه‌شده <span class="required">*</span></label>
+                    <div class="checkbox-group" id="specialtiesGroup">
+                        <label><input type="checkbox" name="specialties" value="dental"> دندانپزشکی زیبایی و
+                            ایمپلنت</label>
+                        <label><input type="checkbox" name="specialties" value="plastic"> جراحی پلاستیک و زیبایی</label>
+                        <label><input type="checkbox" name="specialties" value="ivf"> درمان ناباروری (IVF)</label>
+                        <label><input type="checkbox" name="specialties" value="eye"> چشم‌پزشکی (لیزیک، آب
+                            مروارید)</label>
+                        <label><input type="checkbox" name="specialties" value="orthopedic"> ارتوپدی و
+                            فیزیوتراپی</label>
+                        <label><input type="checkbox" name="specialties" value="hair"> پیوند مو</label>
+                        <label><input type="checkbox" name="specialties" value="cardiology"> قلب و عروق</label>
+                        <label><input type="checkbox" name="specialties" value="neurology"> مغز و اعصاب</label>
+                        <label><input type="checkbox" name="specialties" value="womens"> سلامت بانوان</label>
+                        <label><input type="checkbox" name="specialties" value="detox"> سم‌زدایی و طب مکمل</label>
+                        <label><input type="checkbox" name="specialties" value="other"> سایر</label>
+                    </div>
+                    <div id="specialtyError" style="color:#e74c3c; font-size:13px; margin-top:6px; display:none;">لطفاً
+                        حداقل یک تخصص انتخاب کنید.</div>
+                </div>
+            </div>
+
+            <!-- ===== SECTION 4 ===== -->
+            <div class="form-section" data-section="4">
+                <div class="section-title"><i class="fas fa-file-upload"></i> مدارک و مستندات</div>
+                <p class="section-desc">مدارک مورد نیاز را آپلود کنید. فرمت‌های مجاز: PDF، تصویر و ZIP.</p>
+
+                <div class="form-group">
+                    <label>پروانه کسب / جواز تاسیس <span class="required">*</span></label>
+                    <input type="file" name="license" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <span class="file-info">حداکثر ۵ مگابایت</span>
+                </div>
+
+                <div class="form-group">
+                    <label>بیمه مسئولیت مدنی <span class="required">*</span></label>
+                    <input type="file" name="insurance" accept=".pdf" required>
+                    <span class="file-info">حداکثر ۳ مگابایت</span>
+                </div>
+
+                <div class="form-group">
+                    <label>تعرفه‌های مصوب درمانی <span class="required">*</span></label>
+                    <input type="file" name="tariffs" accept=".pdf,.xls,.xlsx" required>
+                    <span class="file-info">حداکثر ۳ مگابایت</span>
+                </div>
+
+                <div class="form-group">
+                    <label>لیست پزشکان و فوق‌تخصص‌ها <span class="required">*</span></label>
+                    <input type="file" name="doctors_list" accept=".pdf" required>
+                    <span class="file-info">حداکثر ۳ مگابایت</span>
+                </div>
+
+                <div class="form-group">
+                    <label>گالری تصاویر مرکز <span class="required">*</span></label>
+                    <input type="file" name="gallery" accept=".zip" required>
+                    <span class="file-info">حداقل ۵ عکس، حداکثر ۲۰ مگابایت (فایل ZIP)</span>
+                </div>
+
+                <div class="form-group">
+                    <label>معرفی‌نامه از سازمان نظام پزشکی <span class="hint">(اختیاری)</span></label>
+                    <input type="file" name="introduction" accept=".pdf">
+                    <span class="file-info">حداکثر ۳ مگابایت</span>
+                </div>
+
+                <hr style="margin: 30px 0; border: 1px solid #e9edf2;">
+
+                <div class="section-title" style="font-size:18px; margin-bottom:16px;"><i
+                        class="fas fa-concierge-bell"></i> امکانات و خدمات رفاهی</div>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="amenities" value="translator"> همراهی مترجم همزمان
+                        (انگلیسی/عربی/روسی)</label>
+                    <label><input type="checkbox" name="amenities" value="transport"> خدمات حمل و نقل فرودگاهی</label>
+                    <label><input type="checkbox" name="amenities" value="accommodation"> اقامتگاه اختصاصی (هتل یا
+                        آپارتمان)</label>
+                    <label><input type="checkbox" name="amenities" value="insurance_accept"> پذیرش بیمه
+                        بین‌المللی</label>
+                    <label><input type="checkbox" name="amenities" value="installment"> امکان پرداخت اقساطی</label>
+                    <label><input type="checkbox" name="amenities" value="nutrition"> مشاوره تغذیه رایگان</label>
+                    <label><input type="checkbox" name="amenities" value="tour"> تور گردشگری پس از درمان</label>
+                </div>
+
+                <hr style="margin: 30px 0; border: 1px solid #e9edf2;">
+
+                <div class="section-title" style="font-size:18px; margin-bottom:16px;"><i class="fas fa-sliders-h"></i>
+                    تنظیمات نمایش عمومی</div>
+
+                <div class="form-group">
+                    <label>نمایش تعرفه‌ها</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="price_display" value="show"> نمایش داده شود</label>
+                        <label><input type="radio" name="price_display" value="hide" checked> فقط پس از درخواست
+                            کاربر</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>کد تخفیف ویژه برای بیماران ارجاعی</label>
+                    <input type="text" name="discount_code" placeholder="مثلاً: HT-۱۴۰۴">
+                </div>
+            </div>
+
+            <!-- ===== SECTION 5 ===== -->
+            <div class="form-section" data-section="5">
+                <div class="section-title"><i class="fas fa-handshake"></i> تعهدات و قوانین</div>
+                <p class="section-desc">لطفاً تمام موارد را با دقت مطالعه کنید.</p>
+
+                <div class="terms-box">
+                    <p>
+                        <strong>با ثبت این فرم، متعهد می‌شوم:</strong><br>
+                        ۱- کلیه اطلاعات ارسالی صحیح و مطابق با واقعیت است.<br>
+                        ۲- در صورت بروز هرگونه تغییر در تعرفه‌ها یا مدارک، مراتب را ظرف ۴۸ ساعت به انجمن اطلاع
+                        می‌دهم.<br>
+                        ۳- نظرات بیماران ثبت‌شده در سایت را ظرف ۷۲ ساعت پاسخگو خواهم بود.<br>
+                        ۴- هزینه عضویت سالانه را طبق تعرفه مصوب پرداخت می‌نمایم.
+                    </p>
+                    <div class="accept-term">
+                        <input type="checkbox" id="termsCheck" name="terms_accepted" required>
+                        <label for="termsCheck">تمام موارد فوق را مطالعه و قبول دارم. <span
+                                class="required">*</span></label>
+                    </div>
+                    <div id="termsError" style="color:#e74c3c; font-size:13px; margin-top:8px; display:none;">لطفاً برای
+                        ثبت‌نام، قوانین را تأیید کنید.</div>
+                </div>
+            </div>
+
+            <!-- ===== FORM ACTIONS ===== -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="prevBtn" style="display:none;">
+                    <i class="fas fa-arrow-right"></i> مرحله قبل
+                </button>
+                <button type="button" class="btn btn-primary" id="nextBtn">
+                    مرحله بعد <i class="fas fa-arrow-left"></i>
+                </button>
+                <button type="submit" class="btn btn-success" id="submitBtn" style="display:none;">
+                    <i class="fas fa-check-circle"></i> ثبت درخواست عضویت
+                </button>
+            </div>
+
+        </form>
+
+        <!-- ============================== -->
+        <!-- ===== SUCCESS PAGE ===== -->
+        <!-- ============================== -->
+        <div class="success-page" id="successPage">
+            <div class="icon"><i class="fas fa-check-circle"></i></div>
+            <h2>درخواست شما با موفقیت ثبت شد!</h2>
+            <div class="track-code" id="trackCode">—</div>
+            <p>
+                مدارک شما ظرف <strong>۴۸ ساعت کاری</strong> توسط کمیته بررسی انجمن ارزیابی می‌شود.
+                در صورت تأیید، پروفایل شما حداکثر تا ۷۲ ساعت بعد در سایت فعال خواهد شد.
+            </p>
+            <p>
+                <i class="fas fa-envelope" style="color:#0a3d62;"></i> کپی اطلاعات ثبت‌شده به ایمیل شما ارسال شد.
+            </p>
+            <div class="contact-info">
+                <i class="fas fa-phone"></i> در صورت نیاز به راهنمایی، با شماره ۰۲۱-۱۲۳۴۵۶۷۸ تماس بگیرید.
+            </div>
+            <br>
+            <a href="#" class="btn btn-primary" style="text-decoration:none; display:inline-block;">
+                <i class="fas fa-home"></i> بازگشت به صفحه اصلی
+            </a>
+        </div>
+
+    </div>
+
+    <!-- ============================== -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <!-- ============================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // ===== ELEMENTS =====
+            const form = document.getElementById('companyForm');
+            const sections = document.querySelectorAll('.form-section');
+            const stepItems = document.querySelectorAll('.step-item');
+            const progressFill = document.getElementById('progressFill');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const successPage = document.getElementById('successPage');
+            const mainContainer = document.getElementById('mainContainer');
+
+            let currentStep = 1;
+            const totalSteps = 5;
+
+            // ===== FUNCTIONS =====
+
+            function updateProgress(step) {
+                // Update circles
+                stepItems.forEach((item, index) => {
+                    const num = index + 1;
+                    const circle = item.querySelector('.step-circle');
+                    const label = item.querySelector('.step-label');
+                    circle.classList.remove('active', 'done');
+                    label.classList.remove('active');
+                    if (num < step) {
+                        circle.classList.add('done');
+                        circle.textContent = '✓';
+                    } else if (num === step) {
+                        circle.classList.add('active');
+                        circle.textContent = num;
+                    } else {
+                        circle.textContent = num;
+                    }
+                    if (num === step) {
+                        label.classList.add('active');
+                    }
+                });
+
+                // Update progress bar
+                const percent = ((step - 1) / (totalSteps - 1)) * 100;
+                progressFill.style.width = percent + '%';
+
+                // Show/hide sections
+                sections.forEach((sec, index) => {
+                    const secNum = index + 1;
+                    sec.classList.toggle('active', secNum === step);
+                });
+
+                // Buttons
+                prevBtn.style.display = step === 1 ? 'none' : 'inline-flex';
+                if (step === totalSteps) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-flex';
+                } else {
+                    nextBtn.style.display = 'inline-flex';
+                    submitBtn.style.display = 'none';
+                }
+
+                // Scroll to top of form
+                document.querySelector('.container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            function validateStep(step) {
+                const section = document.querySelector(`.form-section[data-section="${step}"]`);
+                const inputs = section.querySelectorAll('input, select, textarea');
+                let valid = true;
+
+                // Check required fields
+                inputs.forEach(input => {
+                    if (input.hasAttribute('required') && input.type !== 'file') {
+                        if (!input.value.trim()) {
+                            valid = false;
+                            input.style.borderColor = '#e74c3c';
+                        } else {
+                            input.style.borderColor = '#e2e8f0';
+                        }
+                    }
+                    if (input.type === 'file' && input.hasAttribute('required')) {
+                        if (input.files.length === 0) {
+                            valid = false;
+                            input.style.borderColor = '#e74c3c';
+                        } else {
+                            input.style.borderColor = '#e2e8f0';
+                        }
+                    }
+                });
+
+                // Special: check specialties (step 3)
+                if (step === 3) {
+                    const checked = document.querySelectorAll('#specialtiesGroup input[type="checkbox"]:checked');
+                    const errorEl = document.getElementById('specialtyError');
+                    if (checked.length === 0) {
+                        valid = false;
+                        errorEl.style.display = 'block';
+                    } else {
+                        errorEl.style.display = 'none';
+                    }
+                }
+
+                // Special: check terms (step 5)
+                if (step === 5) {
+                    const termsCheck = document.getElementById('termsCheck');
+                    const errorEl = document.getElementById('termsError');
+                    if (!termsCheck.checked) {
+                        valid = false;
+                        errorEl.style.display = 'block';
+                    } else {
+                        errorEl.style.display = 'none';
+                    }
+                }
+
+                return valid;
+            }
+
+            function goToStep(step) {
+                if (step < 1) step = 1;
+                if (step > totalSteps) step = totalSteps;
+                currentStep = step;
+                updateProgress(step);
+            }
+
+            function showSuccess() {
+                form.style.display = 'none';
+                document.querySelector('.progress-container').style.display = 'none';
+                document.querySelector('.alert-box').style.display = 'none';
+                successPage.classList.add('active');
+                // Also hide the header actions maybe
+                document.querySelector('.form-header .header-actions').style.display = 'none';
+            }
+
+            // ===== EVENT LISTENERS =====
+
+            // Next button
+            nextBtn.addEventListener('click', function () {
+                if (validateStep(currentStep)) {
+                    goToStep(currentStep + 1);
+                } else {
+                    // Show alert
+                    alert('لطفاً تمام فیلدهای اجباری این مرحله را تکمیل کنید.');
+                }
+            });
+
+            // Prev button
+            prevBtn.addEventListener('click', function () {
+                goToStep(currentStep - 1);
+            });
+
+            // Click on step items (navigation)
+            stepItems.forEach((item) => {
+                item.addEventListener('click', function () {
+                    const step = parseInt(this.dataset.step);
+                    // Only allow going to previous steps or current, not forward
+                    if (step <= currentStep) {
+                        goToStep(step);
+                    } else {
+                        alert('لطفاً مراحل قبلی را به ترتیب تکمیل کنید.');
+                    }
+                });
+            });
+
+            // Form submit
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Validate all steps
+                let allValid = true;
+                for (let i = 1; i <= totalSteps; i++) {
+                    if (!validateStep(i)) {
+                        allValid = false;
+                        goToStep(i);
+                        alert('لطفاً تمام فیلدهای اجباری را تکمیل کنید.');
+                        break;
+                    }
+                }
+
+                if (allValid) {
+                    const submitBtnEl = document.getElementById('submitBtn');
+                    submitBtnEl.disabled = true;
+                    submitBtnEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ثبت...';
+
+                    const formData = new FormData(form);
+
+                    fetch('/api/submit', {
+                        method: 'POST',
+                        body: formData,
+                    })
+                        .then(async (response) => {
+                            const data = await response.json();
+                            if (!response.ok || !data.success) {
+                                throw new Error((data.errors || ['خطای نامشخص']).join('\n'));
+                            }
+                            document.getElementById('trackCode').textContent = '#' + data.trackCode;
+                            showSuccess();
+                        })
+                        .catch((err) => {
+                            alert('ثبت درخواست با خطا مواجه شد:\n' + err.message);
+                        })
+                        .finally(() => {
+                            submitBtnEl.disabled = false;
+                            submitBtnEl.innerHTML = '<i class="fas fa-check-circle"></i> ثبت درخواست عضویت';
+                        });
+                }
+            });
+
+            // ===== FILE UPLOAD VISUAL FEEDBACK =====
+            document.querySelectorAll('input[type="file"]').forEach(fileInput => {
+                fileInput.addEventListener('change', function () {
+                    const parent = this.closest('.form-group');
+                    let list = parent.querySelector('.file-list');
+                    if (!list) {
+                        list = document.createElement('div');
+                        list.className = 'file-list';
+                        parent.appendChild(list);
+                    }
+                    list.innerHTML = '';
+                    if (this.files.length > 0) {
+                        for (let f of this.files) {
+                            const tag = document.createElement('span');
+                            tag.className = 'file-tag';
+                            tag.innerHTML = `<i class="fas fa-file"></i> ${f.name} (${(f.size / 1024).toFixed(0)}KB) <i class="fas fa-times" onclick="this.parentElement.remove()"></i>`;
+                            list.appendChild(tag);
+                        }
+                    }
+                });
+            });
+
+            // ===== INIT =====
+            goToStep(1);
+
+        });
+    </script>
+
+</body>
+
+</html>
