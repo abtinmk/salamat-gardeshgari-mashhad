@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرکت‌های عضو | انجمن گردشگری سلامت</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            padding: 100px 20px 20px;
+            direction: rtl;
+        }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid rgba(10, 61, 98, 0.08);
+      transition: all 0.3s ease;
+      height: 80px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* وقتی کاربر اسکرول می‌کند، هدر کمی مات‌تر می‌شود */
+    .header.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 30px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* ===== LOGO ===== */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #0a3d62, #1a6b8a);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(10, 61, 98, 0.25);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0a3d62;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text .brand span {
+      color: #2ecc71;
+    }
+
+    .logo-text .sub {
+      font-size: 10px;
+      color: #7a8b9f;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== SEARCH ===== */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f1f5f9;
+      border-radius: 40px;
+      padding: 0 18px;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      flex: 1;
+      max-width: 400px;
+      min-width: 180px;
+    }
+
+    .search-box:focus-within {
+      border-color: #0a3d62;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(10, 61, 98, 0.06);
+    }
+
+    .search-box i {
+      color: #8898aa;
+      font-size: 16px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      width: 100%;
+      color: #1e293b;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #a0b0c2;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-menu li {
+      position: relative;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 30px;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: #0a3d62;
+      background: rgba(10, 61, 98, 0.06);
+    }
+
+    .nav-menu a i {
+      font-size: 14px;
+      color: #7a8b9f;
+      transition: color 0.25s ease;
+    }
+
+    .nav-menu a:hover i,
+    .nav-menu a.active i {
+      color: #0a3d62;
+    }
+
+    /* ===== DROPDOWN ===== */
+    .nav-menu .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      padding: 10px 0;
+      min-width: 220px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-menu li:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-menu .dropdown-menu a {
+      padding: 10px 22px;
+      font-weight: 500;
+      font-size: 13px;
+      border-radius: 0;
+      white-space: nowrap;
+    }
+
+    .nav-menu .dropdown-menu a:hover {
+      background: #f1f5f9;
+    }
+
+    .nav-menu .dropdown-menu a i {
+      width: 20px;
+      font-size: 14px;
+    }
+
+    /* ===== HEADER ACTIONS ===== */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ===== LANGUAGE TOGGLE ===== */
+    .lang-toggle {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 30px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #8898aa;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .lang-toggle button.active {
+      background: #0a3d62;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(10, 61, 98, 0.2);
+    }
+
+    .lang-toggle button:hover:not(.active) {
+      color: #0a3d62;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-login {
+      padding: 10px 22px;
+      border: 2px solid #e2e8f0;
+      border-radius: 40px;
+      background: transparent;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-login:hover {
+      border-color: #0a3d62;
+      color: #0a3d62;
+      background: rgba(10, 61, 98, 0.04);
+    }
+
+    .btn-register {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #0a3d62, #1a6b8a);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(10, 61, 98, 0.2);
+    }
+
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(10, 61, 98, 0.3);
+    }
+
+    .btn-register i {
+      font-size: 14px;
+    }
+
+    /* ===== HAMBURGER MENU ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background: #0a3d62;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    /* ===== MOBILE OVERLAY ===== */
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      top: 80px;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .mobile-overlay.open {
+      opacity: 1;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .search-box {
+        max-width: 250px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        height: 70px;
+      }
+
+      body {
+        padding-top: 70px;
+      }
+
+      .header-container {
+        padding: 0 16px;
+      }
+
+      /* Hide desktop nav & actions */
+      .nav-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        right: 0;
+        left: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 20px 25px;
+        gap: 4px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid #e9edf2;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-menu a {
+        padding: 12px 16px;
+        width: 100%;
+        font-size: 15px;
+        border-radius: 12px;
+      }
+
+      .nav-menu .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        padding: 0 0 0 20px;
+        border: none;
+        display: none;
+        background: transparent;
+      }
+
+      .nav-menu li:hover .dropdown-menu {
+        display: none;
+      }
+
+      .nav-menu li .dropdown-menu.open {
+        display: block;
+      }
+
+      .nav-menu .dropdown-menu a {
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+
+      /* Mobile actions */
+      .header-actions .btn-login,
+      .header-actions .btn-register {
+        display: none;
+      }
+
+      .header-actions-mobile {
+        display: flex !important;
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #e9edf2;
+        flex-wrap: wrap;
+      }
+
+      .header-actions-mobile .btn-login,
+      .header-actions-mobile .btn-register {
+        display: inline-flex;
+        flex: 1;
+        justify-content: center;
+        min-width: 120px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .search-box {
+        max-width: 160px;
+        min-width: 100px;
+      }
+
+      .search-box input {
+        font-size: 13px;
+        padding: 8px 10px;
+      }
+
+      .lang-toggle button {
+        padding: 4px 10px;
+        font-size: 11px;
+      }
+
+      .mobile-overlay.open {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-text .brand {
+        font-size: 16px;
+      }
+
+      .logo-text .sub {
+        font-size: 8px;
+      }
+
+      .logo-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      .search-box {
+        max-width: 120px;
+        min-width: 80px;
+        padding: 0 10px;
+      }
+
+      .search-box input {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+
+      .search-box i {
+        font-size: 13px;
+      }
+
+      .header-container {
+        gap: 10px;
+      }
+
+      .lang-toggle button {
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+    }
+
+    /* ===== HELPER ===== */
+    .header-actions-mobile {
+      display: none;
+    }
+
+    .footer {
+      background: #0a1a2b;
+      color: #c8d6e5;
+      margin-top: auto;
+      padding-top: 60px;
+      border-top: 4px solid #2ecc71;
+    }
+
+    .footer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 30px 30px;
+    }
+
+    /* ===== FOOTER TOP (ستون‌ها) ===== */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-col h3 {
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 40px;
+      height: 3px;
+      background: #2ecc71;
+      border-radius: 10px;
+    }
+
+    /* ===== ستون اول: درباره ما ===== */
+    .footer-about .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      margin-bottom: 18px;
+    }
+
+    .footer-about .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #0a3d62, #1a6b8a);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(10, 61, 98, 0.25);
+    }
+
+    .footer-about .logo-text .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .footer-about .logo-text .brand span {
+      color: #2ecc71;
+    }
+
+    .footer-about .logo-text .sub {
+      font-size: 10px;
+      color: #8898aa;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-about p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #a0b0c2;
+      margin-bottom: 18px;
+    }
+
+    /* ===== شبکه‌های اجتماعی ===== */
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: #c8d6e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 18px;
+    }
+
+    .social-links a:hover {
+      background: #2ecc71;
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(46, 204, 113, 0.3);
+    }
+
+    /* ===== ستون لینک‌ها ===== */
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #a0b0c2;
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: #2ecc71;
+      transform: translateX(-5px);
+    }
+
+    .footer-links a i {
+      font-size: 12px;
+      color: #2ecc71;
+    }
+
+    /* ===== ستون تماس ===== */
+    .contact-info {
+      list-style: none;
+    }
+
+    .contact-info li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #a0b0c2;
+      line-height: 1.7;
+    }
+
+    .contact-info li i {
+      color: #2ecc71;
+      font-size: 18px;
+      margin-top: 3px;
+      min-width: 20px;
+    }
+
+    /* ===== خبرنامه ===== */
+    .newsletter p {
+      font-size: 14px;
+      color: #a0b0c2;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 160px;
+      padding: 12px 18px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .newsletter-form input::placeholder {
+      color: #6a7a8c;
+    }
+
+    .newsletter-form input:focus {
+      border-color: #2ecc71;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .newsletter-form button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .newsletter-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(46, 204, 113, 0.35);
+    }
+
+    /* ===== FOOTER BOTTOM ===== */
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: #6a7a8c;
+    }
+
+    .footer-bottom p span {
+      color: #2ecc71;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom-links a {
+      color: #6a7a8c;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-bottom-links a:hover {
+      color: #2ecc71;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .footer {
+        padding-top: 40px;
+      }
+
+      .footer-container {
+        padding: 0 20px 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-bottom: 30px;
+      }
+
+      .footer-col h3::after {
+        width: 30px;
+      }
+
+      .newsletter-form input {
+        min-width: 100%;
+      }
+
+      .newsletter-form button {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .footer-bottom-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-about .logo-text .brand {
+        font-size: 17px;
+      }
+
+      .footer-about .logo-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      .social-links a {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+
+      .contact-info li {
+        font-size: 13px;
+      }
+
+      .footer-bottom p {
+        font-size: 12px;
+      }
+    }
+
+    /* ===== CONTACT MODAL ===== */
+    .contact-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 30, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .contact-modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .contact-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+      transform: translateY(30px) scale(0.96);
+      transition: transform 0.3s ease;
+    }
+
+    .contact-modal-overlay.open .contact-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .contact-modal-header {
+      background: linear-gradient(135deg, #0a3d62, #1a6b8a);
+      padding: 28px 26px;
+      position: relative;
+      color: #fff;
+      text-align: center;
+    }
+
+    .contact-modal-header .icon-wrap {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .contact-modal-header h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .contact-modal-header p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .contact-modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-modal-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(90deg);
+    }
+
+    .contact-modal-body {
+      padding: 22px 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-modal-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      text-decoration: none;
+      color: #1e293b;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    a.contact-modal-item:hover {
+      background: #e6edf5;
+      transform: translateX(-2px);
+    }
+
+    .contact-modal-item .cmi-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0a3d62, #1a6b8a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .contact-modal-item .cmi-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: right;
+      overflow: hidden;
+    }
+
+    .contact-modal-item .cmi-label {
+      font-size: 11px;
+      color: #7a8b9f;
+      font-weight: 600;
+    }
+
+    .contact-modal-item .cmi-value {
+      font-size: 14.5px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: right;
+      unicode-bidi: isolate;
+    }
+
+    .contact-modal-item.address .cmi-icon {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+    }
+
+    .contact-modal-item.address .cmi-value {
+      direction: rtl;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .contact-modal-footer {
+      padding: 0 22px 24px;
+    }
+
+    .contact-modal-footer a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(46, 204, 113, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .contact-modal-footer a:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 480px) {
+      .contact-modal {
+        border-radius: 18px;
+      }
+    }
+
+    /* ===== ABOUT MODAL (reuses .contact-modal-overlay) ===== */
+    .about-modal-body {
+      padding: 22px 26px 8px;
+    }
+
+    .about-modal-body .logo-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0a3d62, #1a6b8a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .about-modal-body p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #46586b;
+      text-align: justify;
+    }
+
+    .about-modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 18px 22px;
+    }
+
+    .about-modal-stats .stat {
+      text-align: center;
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .about-modal-stats .stat strong {
+      display: block;
+      font-size: 17px;
+      color: #0a3d62;
+      font-weight: 800;
+    }
+
+    .about-modal-stats .stat span {
+      font-size: 11px;
+      color: #7a8b9f;
+      font-weight: 600;
+    }
+
+    .about-modal-social {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px 24px;
+    }
+
+    .about-modal-social a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #0a3d62;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .about-modal-social a:hover {
+      background: linear-gradient(135deg, #0a3d62, #1a6b8a);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            color: #0a3d62;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 i {
+            color: #2ecc71;
+            margin-left: 10px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: #5a6b7c;
+        }
+
+        .company-search-box {
+            max-width: 420px;
+            margin: 0 auto 35px;
+            position: relative;
+        }
+
+        .company-search-box input {
+            width: 100%;
+            padding: 14px 45px 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+            background: #fff;
+        }
+
+        .company-search-box input:focus {
+            border-color: #0a3d62;
+        }
+
+        .company-search-box i {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            transform: translateY(-50%);
+            color: #9aa8b8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #eef1f5;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0a3d62, #145a8a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .card .brand {
+            font-size: 13px;
+            color: #8b98a8;
+            margin-bottom: 14px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            background: #eaf6ee;
+            color: #1f8a4c;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .card a.website {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #0a3d62;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card a.website:hover {
+            text-decoration: underline;
+        }
+
+        .state-msg {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8b98a8;
+            font-size: 15px;
+        }
+
+        .state-msg i {
+            font-size: 34px;
+            display: block;
+            margin-bottom: 14px;
+            color: #c3cdd8;
+        }
+
+        .count-badge {
+            text-align: center;
+            font-size: 13px;
+            color: #8b98a8;
+            margin-bottom: 18px;
+        }
+    </style>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <div class="header-container">
+
+      <!-- ===== LOGO ===== -->
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand">انجمن <span>سلامت</span></span>
+          <span class="sub">گردشگری درمانی مشهد</span>
+        </div>
+      </a>
+
+      <!-- ===== SEARCH ===== -->
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="جستجوی مرکز، پزشک، درمان...">
+      </div>
+
+      <!-- ===== NAVIGATION ===== -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#"><i class="fas fa-home"></i> صفحه اصلی</a></li>
+        <li><a href="#" id="navAboutBtn"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+        <li>
+          <a href="#"><i class="fas fa-stethoscope"></i> خدمات <i class="fas fa-chevron-down"
+              style="font-size:10px;"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#"><i class="fas fa-tooth"></i> دندانپزشکی</a></li>
+            <li><a href="#"><i class="fas fa-hand-sparkles"></i> جراحی زیبایی</a></li>
+            <li><a href="#"><i class="fas fa-baby"></i> ناباروری</a></li>
+            <li><a href="#"><i class="fas fa-eye"></i> چشم پزشکی</a></li>
+            <li><a href="#"><i class="fas fa-bone"></i> ارتوپدی</a></li>
+          </ul>
+        </li>
+        <li><a href="#" class="active"><i class="fas fa-building"></i> شرکت‌ها</a></li>
+        <li><a href="#"><i class="fas fa-newspaper"></i> مقالات</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> عضویت</a></li>
+        <li><a href="#" id="navContactBtn"><i class="fas fa-phone-alt"></i> تماس با ما</a></li>
+      </ul>
+
+      <!-- ===== HEADER ACTIONS ===== -->
+      <div class="header-actions">
+
+        <!-- Hamburger (Mobile) -->
+        <button class="hamburger" id="hamburger" aria-label="منو">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-hospital"></i> شرکت‌های عضو انجمن</h1>
+            <p>فهرست مراکز و شرکت‌های تایید‌شده‌ی گردشگری سلامت</p>
+        </div>
+
+        <div class="company-search-box">
+            <input type="text" id="searchInput" placeholder="جستجوی نام شرکت...">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <div id="countBadge" class="count-badge" style="display:none;"></div>
+        <div id="content"></div>
+    </div>
+
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+
+      <!-- ===== GRID ===== -->
+      <div class="footer-grid">
+
+        <!-- ===== ستون ۱: درباره ما ===== -->
+        <div class="footer-col footer-about">
+          <a href="#" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="logo-text">
+              <span class="brand">انجمن <span>سلامت</span></span>
+              <span class="sub">گردشگری درمانی مشهد</span>
+            </div>
+          </a>
+          <p>
+            انجمن گردشگری سلامت مشهد با هدف معرفی بهترین مراکز درمانی،
+            پزشکان حرفه‌ای و خدمات اقامتی به بیماران بین‌المللی تأسیس شده است.
+            ما شفافیت، اعتماد و کیفیت را سرلوحه کار خود قرار داده‌ایم.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="اینستاگرام"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="تلگرام"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#" aria-label="واتساپ"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="یوتیوب"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="لینکدین"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="توییتر"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- ===== ستون ۲: لینک‌های سریع ===== -->
+        <div class="footer-col">
+          <h3>لینک‌های سریع</h3>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-chevron-left"></i> صفحه اصلی</a></li>
+            <li><a href="#" id="footerAboutBtn"><i class="fas fa-chevron-left"></i> درباره ما</a></li>
+            <li><a href="#" class="active"><i class="fas fa-chevron-left"></i> شرکت‌های عضو</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> عضویت</a></li>
+          </ul>
+        </div>
+
+        <!-- ===== ستون ۳: خدمات ===== -->
+        <div class="footer-col">
+          <h3>خدمات درمانی</h3>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-chevron-left"></i> دندانپزشکی زیبایی</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> جراحی پلاستیک</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> درمان ناباروری</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> چشم پزشکی</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> ارتوپدی و فیزیوتراپی</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> و سایر...</a></li>
+          </ul>
+        </div>
+
+        <!-- ===== ستون ۴: تماس و خبرنامه ===== -->
+        <div class="footer-col">
+          <h3>تماس با ما</h3>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>تهران، خیابان ولیعصر، پلاک ۱۲۳، واحد ۵</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <span>۰۲۱-۱۲۳۴۵۶۷۸</span>
+            </li>
+            <li>
+              <i class="fas fa-mobile-alt"></i>
+              <span>۰۹۰۱۲۳۴۵۶۷۸</span>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <span>info@healthtour.ir</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== BOTTOM ===== -->
+    <div class="footer-bottom">
+      <p>
+        &copy; ۱۴۰۴ تمامی حقوق برای <span>انجمن گردشگری سلامت مشهد</span> محفوظ است.
+      </p>
+      <div class="footer-bottom-links">
+        <a href="#">قوانین و مقررات</a>
+        <a href="#">حریم خصوصی</a>
+        <a href="#" id="footerContactBtn">تماس با ما</a>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+        let allCompanies = [];
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str ?? '';
+            return div.innerHTML;
+        }
+
+        function renderCompanies(list) {
+            const content = document.getElementById('content');
+            const countBadge = document.getElementById('countBadge');
+
+            if (list.length === 0) {
+                countBadge.style.display = 'none';
+                content.innerHTML = `
+                    <div class="state-msg">
+                        <i class="fas fa-folder-open"></i>
+                        نتیجه‌ای یافت نشد.
+                    </div>`;
+                return;
+            }
+
+            countBadge.style.display = 'block';
+            countBadge.textContent = `${list.length} شرکت`;
+
+            content.innerHTML = `<div class="grid">` + list.map(c => `
+                <div class="card" data-id="${c.id}">
+                    <div class="card-icon"><i class="fas fa-building"></i></div>
+                    <h3>${escapeHtml(c.company_name)}</h3>
+                    ${c.brand_name ? `<div class="brand">${escapeHtml(c.brand_name)}</div>` : ''}
+                    ${c.specialties && c.specialties.length ? `
+                        <div class="tags">
+                            ${c.specialties.slice(0, 3).map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}
+                        </div>` : ''}
+                    ${c.website ? `
+                        <a class="website" href="${escapeHtml(c.website)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                            <i class="fas fa-globe"></i> وبسایت
+                        </a>` : ''}
+                </div>
+            `).join('') + `</div>`;
+        }
+
+        async function loadCompanies() {
+            const content = document.getElementById('content');
+            content.innerHTML = `
+                <div class="state-msg">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    در حال بارگذاری...
+                </div>`;
+
+            try {
+                const res = await fetch('/api/companies');
+                const data = await res.json();
+                if (!data.success) throw new Error('failed');
+                allCompanies = data.companies;
+                renderCompanies(allCompanies);
+            } catch (err) {
+                content.innerHTML = `
+                    <div class="state-msg">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        خطا در دریافت اطلاعات. لطفاً صفحه را رفرش کنید.
+                    </div>`;
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const q = e.target.value.trim();
+            const filtered = allCompanies.filter(c =>
+                c.company_name.includes(q) || (c.brand_name || '').includes(q)
+            );
+            renderCompanies(filtered);
+        });
+
+        loadCompanies();
+    </script>
+
+    <!-- ============================== -->
+    <!-- ===== CONTACT INFO MODAL ===== -->
+    <!-- ============================== -->
+    <div class="contact-modal-overlay" id="contactModalOverlay">
+      <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+        <div class="contact-modal-header">
+          <button class="contact-modal-close" id="contactModalClose" aria-label="بستن">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="icon-wrap">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3 id="contactModalTitle">تماس با ما</h3>
+          <p>همکاران ما آماده پاسخگویی به شما هستند</p>
+        </div>
+
+        <div class="contact-modal-body">
+          <a class="contact-modal-item" href="tel:02112345678">
+            <span class="cmi-icon"><i class="fas fa-phone"></i></span>
+            <span class="cmi-text">
+              <span class="cmi-label">تلفن ثابت</span>
+              <span class="cmi-value">۰۲۱-۱۲۳۴۵۶۷۸</span>
+            </span>
+          </a>
+
+          <a class="contact-modal-item" href="tel:+989012345678">
+            <span class="cmi-icon"><i class="fas fa-mobile-alt"></i></span>
+            <span class="cmi-text">
+              <span class="cmi-label">تلفن همراه</span>
+              <span class="cmi-value">۰۹۰۱۲۳۴۵۶۷۸</span>
+            </span>
+          </a>
+
+          <a class="contact-modal-item" href="mailto:info@healthtour.ir">
+            <span class="cmi-icon"><i class="fas fa-envelope"></i></span>
+            <span class="cmi-text">
+              <span class="cmi-label">ایمیل</span>
+              <span class="cmi-value">info@healthtour.ir</span>
+            </span>
+          </a>
+
+          <div class="contact-modal-item address">
+            <span class="cmi-icon"><i class="fas fa-map-marker-alt"></i></span>
+            <span class="cmi-text">
+              <span class="cmi-label">آدرس</span>
+              <span class="cmi-value">تهران، خیابان ولیعصر، پلاک ۱۲۳، واحد ۵</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="contact-modal-footer">
+          <a href="tel:02112345678">
+            <i class="fas fa-phone"></i>
+            <span>تماس مستقیم</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- ===== ABOUT US MODAL ===== -->
+    <!-- ============================== -->
+    <div class="contact-modal-overlay" id="aboutModalOverlay">
+      <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+        <div class="contact-modal-header">
+          <button class="contact-modal-close" id="aboutModalClose" aria-label="بستن">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="icon-wrap">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h3 id="aboutModalTitle">درباره ما</h3>
+          <p>انجمن سلامت | گردشگری درمانی مشهد</p>
+        </div>
+
+        <div class="about-modal-body">
+          <p>
+            انجمن گردشگری سلامت مشهد با هدف معرفی بهترین مراکز درمانی،
+            پزشکان حرفه‌ای و خدمات اقامتی به بیماران بین‌المللی تأسیس شده است.
+            ما شفافیت، اعتماد و کیفیت را سرلوحه کار خود قرار داده‌ایم.
+          </p>
+        </div>
+
+        <div class="about-modal-stats">
+          <div class="stat">
+            <strong>+۵۰۰۰</strong>
+            <span>بیمار راضی</span>
+          </div>
+          <div class="stat">
+            <strong>+۱۲۰</strong>
+            <span>پزشک متخصص</span>
+          </div>
+          <div class="stat">
+            <strong>+۸</strong>
+            <span>سال تجربه</span>
+          </div>
+        </div>
+
+        <div class="about-modal-social">
+          <a href="#" aria-label="اینستاگرام"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="تلگرام"><i class="fab fa-telegram-plane"></i></a>
+          <a href="#" aria-label="واتساپ"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="یوتیوب"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="لینکدین"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="توییتر"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- ===== COMPANY DETAILS MODAL ===== -->
+    <!-- ============================== -->
+    <div class="contact-modal-overlay" id="companyModalOverlay">
+      <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="companyModalTitle">
+        <div class="contact-modal-header">
+          <button class="contact-modal-close" id="companyModalClose" aria-label="بستن">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="icon-wrap">
+            <i class="fas fa-building"></i>
+          </div>
+          <h3 id="companyModalTitle">—</h3>
+          <p id="companyModalBrand"></p>
+        </div>
+
+        <div class="contact-modal-body" id="companyModalBody">
+          <!-- پر می‌شود توسط جاوااسکریپت، هر بار با اطلاعات همان شرکتی که کلیک شده -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+
+        // ===== ELEMENTS =====
+        const header = document.getElementById('header');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        // ===== SCROLL EFFECT =====
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 20) {
+            header.classList.add('scrolled');
+          } else {
+            header.classList.remove('scrolled');
+          }
+        });
+
+        // ===== HAMBURGER TOGGLE =====
+        hamburger.addEventListener('click', function () {
+          this.classList.toggle('active');
+          navMenu.classList.toggle('open');
+          mobileOverlay.classList.toggle('open');
+          document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
+        });
+
+        // ===== CLOSE MOBILE MENU ON OVERLAY CLICK =====
+        mobileOverlay.addEventListener('click', function () {
+          hamburger.classList.remove('active');
+          navMenu.classList.remove('open');
+          mobileOverlay.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+
+        // ===== CLOSE MOBILE MENU ON RESIZE =====
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 900) {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('open');
+            mobileOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+        });
+
+        // ===== DROPDOWN TOGGLE IN MOBILE =====
+        document.querySelectorAll('.nav-menu > li').forEach(function (li) {
+          const link = li.querySelector('a');
+          const dropdown = li.querySelector('.dropdown-menu');
+
+          if (dropdown) {
+            link.addEventListener('click', function (e) {
+              if (window.innerWidth <= 900) {
+                e.preventDefault();
+                dropdown.classList.toggle('open');
+              }
+            });
+          }
+        });
+
+        // ===== MODAL SETUP (قابل استفاده برای هر مودالی) =====
+        function setupModal(overlayId, closeId, triggerSelector) {
+          const overlay = document.getElementById(overlayId);
+          const closeBtn = document.getElementById(closeId);
+          const triggers = document.querySelectorAll(triggerSelector);
+
+          function openModal(e) {
+            if (e) e.preventDefault();
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+          }
+
+          function closeModal() {
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+
+          triggers.forEach(function (trigger) {
+            trigger.addEventListener('click', openModal);
+          });
+
+          closeBtn.addEventListener('click', closeModal);
+
+          overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) closeModal();
+          });
+
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && overlay.classList.contains('open')) {
+              closeModal();
+            }
+          });
+        }
+
+        setupModal('contactModalOverlay', 'contactModalClose', '#navContactBtn, #footerContactBtn');
+        setupModal('aboutModalOverlay', 'aboutModalClose', '#navAboutBtn, #footerAboutBtn');
+
+        // ===== COMPANY DETAILS MODAL =====
+        // Cards are re-created dynamically whenever the list is filtered/searched,
+        // so instead of binding a click listener to each card (which would need
+        // to be redone every time), we listen once on the container and figure
+        // out which card was clicked (event delegation).
+        const companyModalOverlay = document.getElementById('companyModalOverlay');
+        const companyModalClose = document.getElementById('companyModalClose');
+
+        function openCompanyModal(company) {
+          document.getElementById('companyModalTitle').textContent = company.company_name;
+          document.getElementById('companyModalBrand').textContent = company.brand_name || '';
+
+          const specialtiesHtml = (company.specialties && company.specialties.length)
+            ? `<div class="contact-modal-item">
+                 <span class="cmi-icon"><i class="fas fa-stethoscope"></i></span>
+                 <span class="cmi-text">
+                   <span class="cmi-label">تخصص‌ها</span>
+                   <span class="cmi-value">${company.specialties.map(escapeHtml).join('، ')}</span>
+                 </span>
+               </div>`
+            : '';
+
+          const websiteHtml = company.website
+            ? `<a class="contact-modal-item" href="${escapeHtml(company.website)}" target="_blank" rel="noopener">
+                 <span class="cmi-icon"><i class="fas fa-globe"></i></span>
+                 <span class="cmi-text">
+                   <span class="cmi-label">وبسایت</span>
+                   <span class="cmi-value">${escapeHtml(company.website)}</span>
+                 </span>
+               </a>`
+            : '';
+
+          const bodyHtml = specialtiesHtml + websiteHtml;
+          document.getElementById('companyModalBody').innerHTML = bodyHtml || `
+            <p style="text-align:center;color:#8b98a8;padding:10px 0;">اطلاعات بیشتری برای این شرکت ثبت نشده است.</p>
+          `;
+
+          companyModalOverlay.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeCompanyModal() {
+          companyModalOverlay.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+
+        companyModalClose.addEventListener('click', closeCompanyModal);
+
+        companyModalOverlay.addEventListener('click', function (e) {
+          if (e.target === companyModalOverlay) closeCompanyModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && companyModalOverlay.classList.contains('open')) {
+            closeCompanyModal();
+          }
+        });
+
+        document.getElementById('content').addEventListener('click', function (e) {
+          const card = e.target.closest('.card');
+          if (!card) return;
+          const company = allCompanies.find((c) => String(c.id) === String(card.dataset.id));
+          if (company) openCompanyModal(company);
+        });
+
+      });
+    </script>
+</body>
+
+</html>
